@@ -1,0 +1,13 @@
+{
+  "name": "lineage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "You are not a creature. You are the planet.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/sim.test.mjs",
+    "goals": "node tests/goals.mjs"
+  }
+}
