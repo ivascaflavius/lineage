@@ -152,3 +152,7 @@ body.lab { overflow: auto; height: auto; } html:has(body.lab) { overflow: auto; 
 
 .still *, .still *::before { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* js/errors.js */
+.broken { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--bg); overflow: auto; }
+.broken p { max-width: 60ch; overflow-wrap: anywhere; } .broken .soft { color: var(--dim); font-size: 13px; }

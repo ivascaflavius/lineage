@@ -16,6 +16,7 @@ Life on a small seeded planet spreads, splits and competes by itself. You spend 
 - Creatures drawn from their genes, so armour, fins and legs mean something
 - Every planet can be shared with a link, such as [`?seed=mossy-tern-42`](https://ivascaflavius.github.io/lineage/?seed=mossy-tern-42)
 - Works on phone, tablet and desktop, with touch or mouse. No accounts, tracking or external requests
+- Works offline once it has loaded, and can be installed from Settings. The menu says when there's a new version
 
 ## Run it locally
 
@@ -25,18 +26,18 @@ There is nothing to install or build. ES modules do need a web server, so openin
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. Local copies skip the offline worker, so you always see your latest edit. Add `?sw` to the address to try it.
 
 ## Deploy
 
-The site is the repository root. On GitHub: **Settings → Pages → Deploy from a branch → `main`, `/ (root)`**. All paths are relative, so it also works under any other repository name. If you fork it, change the absolute `og:` addresses in `index.html`.
+Every push to `main` runs the tests, then publishes to GitHub Pages if they pass (`.github/workflows/pages.yml`). Once per repository, set **Settings → Pages → Source** to **GitHub Actions**. All paths are relative, so it also works under any other repository name. If you fork it, change the absolute `og:` addresses in `index.html`.
 
 ## Tests
 
 These need Node 20 or later, and no packages.
 
 ```sh
-npm test        # simulation, determinism, saving, tutorial and text checks
+npm test        # simulation, saving, tutorial, texts, Back, and what gets published
 npm run goals   # success rate of each Commission over 50 seeds (about 7 minutes)
 ```
 

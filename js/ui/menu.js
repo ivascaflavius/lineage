@@ -11,6 +11,8 @@ import { button, calm, fitCanvas, h, stillness } from './dom.js';
 import { MapView } from './map.js';
 import { TreeView } from './tree.js';
 import { dialog, thumb } from './sheets.js';
+import { canInstall, install, isApple, updateReady } from '../updates.js';
+import { APP_VERSION } from '../version.js';
 
 const page = (id, ...kids) => h('main', { id, class: 'screen', tabindex: -1 }, h('div', { class: 'page' }, ...kids));
 const realRng = () => new Rng((Math.random() * 2 ** 32) >>> 0); // choosing a new planet may be truly random
@@ -50,6 +52,7 @@ export class MenuScreen {
   enter() {
     const { app } = this, { data } = app.store, saved = data.planet;
     this.list.replaceChildren(...[
+      updateReady() && button('Update to the new version', () => app.update()),
       saved && button(`Continue ${saved.sim.seed} at ${ageText(saved.sim.tick)}`, () => app.resumeSaved(), 'primary'),
       button('New planet', () => app.go('PLANET_SELECT'), saved || !data.tutorialDone ? '' : 'primary'),
       button(data.tutorialDone ? 'Tutorial' : 'Learn to play (2 minutes)', () => app.startTutorial(), !saved && !data.tutorialDone ? 'primary' : ''),
@@ -116,11 +119,12 @@ export class SettingsScreen {
     this.box.replaceChildren(
       toggle('sound', 'Sound', 'A quiet pad that grows with diversity.'), toggle('slowMo', 'Slow down for big moments', 'Innovations and mass extinctions.'), toggle('cards', '"Why did this happen?" cards', 'Offered the first time something happens.'),
       toggle('hideStubs', 'Hide short-lived branches', 'Extinct side branches under 5 My.'), toggle('stillness', 'Reduce motion', 'Also follows your device setting.'),
+      ...(canInstall() ? [button('Install', () => (isApple() ? dialog('Add to your home screen', 'Open the browser’s Share menu, then choose Add to Home Screen.') : install()))] : []),
       button('Export saved data', () => { const a = h('a', { href: URL.createObjectURL(new Blob([store.exportText()], { type: 'application/json' })), download: 'lineage-save.json' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }),
       button('Import saved data', () => file.click()), file,
       button('Reset everything', async () => { if (await dialog('Reset everything?', 'This deletes your Codex, glossary, settings and current planet from this device. It cannot be undone.', [['Cancel', false], ['Delete all', true, 'danger']])) { store.reset(); app.leaveGame(); app.applySettings(); app.go('MENU'); } }, 'danger'),
       ...(store.working ? [] : [h('p', { class: 'news' }, 'This browser is not letting the game save. Progress will be lost when you close the page.')]),
-      h('p', { class: 'dim small' }, 'Saved only on this device. Nothing is sent anywhere.'),
+      h('p', { class: 'dim small' }, `Saved only on this device. Nothing is sent anywhere. Version ${APP_VERSION}.`),
       button('Back', () => app.closePage()));
   }
 }
